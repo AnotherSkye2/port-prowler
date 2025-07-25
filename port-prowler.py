@@ -17,13 +17,9 @@ def TCPScan(ports, host):
             print("Port " + str(port) + " seems to be closed. Exception:", e) 
         port += 1
 
-def UDPScan():  
-    port = 1 
-    upperLimit = 14
-    host = "172.31.6.154"
-    configuredTimeout = 1
-    
-    while (port < upperLimit):  
+def UDPScan(ports, host):  
+    configuredTimeout = 0.01
+    for port in ports:  
         try:
             # We open a new UDP socket 
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) # UDP            
@@ -68,18 +64,20 @@ def parsePortArg(portArg):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
                     prog='python3 port-prowler.py',
-                    description='What the program does',
+                    description='Nmap-like port scanner',
                     epilog='Text at the bottom of help')
     parser.add_argument("ip", metavar="<ip>")
-    parser.add_argument("-p", "--port", help="Specify ports (single, multiple comma-separated, or range)",)
-    parser.add_argument("-tcp", help="Perform TCP scan",)
-    parser.add_argument("-udp", help="Perform UDP scan",)
-    parser.add_argument("-s", help="TODO: Perform stealth scan",)
-    parser.add_argument("-f", help="TODO: Save output to file (provide filename after flag)",)
+    parser.add_argument("-p", "--port", help="Specify ports (single, multiple comma-separated, or range)")
+    parser.add_argument("-tcp", help="Perform TCP scan", action="store_true")
+    parser.add_argument("-udp", help="Perform UDP scan", action="store_true")
+    parser.add_argument("-s", help="TODO: Perform stealth scan", action="store_true")
+    parser.add_argument("-f", help="TODO: Save output to file (provide filename after flag)")
     args = parser.parse_args()
     print(args.port, args.ip)
-    if args.port:
-        TCPScan(parsePortArg(args.port), args.ip)
-    # UDPScan()
+    if args.ip:
+        if args.tcp:
+            TCPScan(parsePortArg(args.port), args.ip)
+        if args.udp:
+            UDPScan(parsePortArg(args.port), args.ip)
 
     
