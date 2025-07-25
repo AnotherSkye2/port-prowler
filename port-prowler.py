@@ -6,10 +6,15 @@ def TCPScan():
     host = "172.31.6.154"
     while (port < upperLimit):
         try:
-            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+
+            # We open a new socket 
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s: # TCP
+
+                # We connect and if successful, close the connection
                 s.connect((host, port))
                 print("Port " + str(port) + " seems to be open") 
                 s.close()
+                
         except Exception as e:
             print("Port " + str(port) + " seems to be closed. Exception:", e) 
         port += 1
