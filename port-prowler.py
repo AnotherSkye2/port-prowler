@@ -1,4 +1,5 @@
 import socket 
+import argparse
 
 def TCPScan():
     port = 0
@@ -14,7 +15,7 @@ def TCPScan():
                 s.connect((host, port))
                 print("Port " + str(port) + " seems to be open") 
                 s.close()
-                
+
         except Exception as e:
             print("Port " + str(port) + " seems to be closed. Exception:", e) 
         port += 1
@@ -54,6 +55,15 @@ def UDPScan():
 
 if __name__ == "__main__":
     # TCPScan()
-    UDPScan()
-
-    
+    # UDPScan()
+    parser = argparse.ArgumentParser(
+                    prog='python3 port-prowler.py',
+                    description='What the program does',
+                    epilog='Text at the bottom of help')
+    parser.add_argument("-p", "--port", help="Specify ports (single, multiple comma-separated, or range)",)
+    parser.add_argument("-tcp", help="Perform TCP scan",)
+    parser.add_argument("-udp", help="Perform UDP scan",)
+    parser.add_argument("-s", help="TODO: Perform stealth scan",)
+    parser.add_argument("-f", help="TODO: Save output to file (provide filename after flag)",)
+    args = parser.parse_args()
+    print(args)
