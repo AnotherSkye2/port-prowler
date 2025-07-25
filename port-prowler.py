@@ -38,19 +38,20 @@ def UDPScan(ports, host):
             # The port is closed! 
             print("Port " + str(port) + " seems to be closed") 
         except Exception as e: 
-            # TODO Auto-generated except: block 
             print(e) 
         finally:
             sock.close() 
         port += 1
 
 def parsePortArg(portArg):
+    # Multiple ports
     if ',' in portArg:
         portStringArray = portArg.split(',')
         portIntArray = []
         for portString in portStringArray:
             portIntArray.append(int(portString))
         return portIntArray
+    # Range of ports
     elif '-' in portArg:
         portStringArray = portArg.split('-')
         portIntArray = []
@@ -58,6 +59,7 @@ def parsePortArg(portArg):
         for port in portRange:
             portIntArray.append(port)
         return portIntArray
+    # Single port
     else:
         return [int(portArg)]
 
