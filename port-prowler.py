@@ -55,6 +55,13 @@ def parsePortArg(portArg):
         for portString in portStringArray:
             portIntArray.append(int(portString))
         return portIntArray
+    elif '-' in portArg:
+        portStringArray = portArg.split('-')
+        portIntArray = []
+        portRange = range(int(portStringArray[0]), int(portStringArray[1]))
+        for port in portRange:
+            portIntArray.append(port)
+        return portIntArray
     else:
         return [int(portArg)]
 
