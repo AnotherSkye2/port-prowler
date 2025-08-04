@@ -96,8 +96,8 @@ def parsePortArg(portArg):
 def createOutputFolder():
     try:
         os.mkdir("output")
-    except OSError as e:
-        print("Error:", e)
+    except OSError:
+        return
 
 def writeOutputToFile(fileName, portDict):
     createOutputFolder() # Create folder for file outputs
@@ -120,15 +120,17 @@ if __name__ == "__main__":
     parser.add_argument("-s", "-syn", help="Perform stealth scan", action="store_true")
     parser.add_argument("-f", help="Save output to file (provide filename after flag)")
     args = parser.parse_args()
-    print(args.port, args.ip)
 
     portDict = {}
 
     if args.ip:
         if args.tcp:
+            print(f"Scanning {args.ip}...")
             portDict = TCPScan(parsePortArg(args.port), args.ip)
         if args.udp:
+            print(f"Scanning {args.ip}...")
             portDict = UDPScan(parsePortArg(args.port), args.ip)
-        if args.s:       
+        if args.s:
+            print(f"Scanning (stealth) {args.ip}...")
             portDict = SYNscan(parsePortArg(args.port), args.ip)
         writeOutputToFile("./output/"+str(args.ip)+".txt", portDict)
