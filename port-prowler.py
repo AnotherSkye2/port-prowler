@@ -16,7 +16,6 @@ def TCPScan(ports, host):
         except Exception as e:
             print(f"Port {port} - Closed")
             portDict[port] = "Closed"
-            print("portDict, port: ", portDict, port)
         port += 1
     return portDict
 
@@ -97,7 +96,7 @@ def writeOutputToFile(fileName, portDict):
     with open(fileName, "w") as f:
         text = ""
         for port in portDict:
-            text += f"{port}: {portDict[port]}"
+            text += f"{port}: {portDict[port]}\n"
         f.write(text)
         f.close()
 if __name__ == "__main__":
@@ -123,5 +122,4 @@ if __name__ == "__main__":
             portDict = UDPScan(parsePortArg(args.port), args.ip)
         if args.s:       
             portDict = SYNscan(parsePortArg(args.port), args.ip)
-    print(portDict)
-    writeOutputToFile("a.txt", portDict)
+        writeOutputToFile(str(args.ip)+".txt", portDict)
