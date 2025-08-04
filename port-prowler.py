@@ -1,6 +1,7 @@
 import socket 
 import argparse
 import csv
+import os
 from scapy.all import IP, TCP, sr1
 
 def TCPScan(ports, host):
@@ -92,7 +93,15 @@ def parsePortArg(portArg):
             portArray.append(int(portString))
     return portArray
     
+def createOutputFolder():
+    try:
+        os.mkdir("output")
+    except OSError as e:
+        print("Error:", e)
+
 def writeOutputToFile(fileName, portDict):
+    createOutputFolder() # Create folder for file outputs
+
     with open(fileName, "w") as f:
         text = ""
         for port in portDict:
@@ -122,4 +131,4 @@ if __name__ == "__main__":
             portDict = UDPScan(parsePortArg(args.port), args.ip)
         if args.s:       
             portDict = SYNscan(parsePortArg(args.port), args.ip)
-        writeOutputToFile(str(args.ip)+".txt", portDict)
+        writeOutputToFile("./output/"+str(args.ip)+".txt", portDict)
