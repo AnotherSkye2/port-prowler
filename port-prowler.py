@@ -112,15 +112,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
                     prog='python3 port-prowler.py',
                     description='Nmap-like port scanner',
-                    epilog='Text at the bottom of help')
-    parser.add_argument("ip", metavar="<ip>")
+                    epilog='-ˋˏ ༻❁✿❀༺ ˎˊ-')
+    parser.add_argument("ip", help="The IP address you want to scan", metavar="<ip>")
     parser.add_argument("-p", "--port", help="Specify ports (single, multiple comma-separated, or range)", default=[])
     parser.add_argument("-tcp", help="Perform TCP scan", action="store_true")
     parser.add_argument("-udp", help="Perform UDP scan", action="store_true")
     parser.add_argument("-s", "-syn", help="Perform stealth scan", action="store_true")
     parser.add_argument("-f", help="Save output to file (provide filename after flag)")
     args = parser.parse_args()
-
+    print(args)
     portDict = {}
 
     if args.ip:
@@ -130,7 +130,8 @@ if __name__ == "__main__":
         if args.udp:
             print(f"Scanning {args.ip}...")
             portDict = UDPScan(parsePortArg(args.port), args.ip)
-        if args.s:
+        if args.s or (args.tcp == False and args.udp == False):
             print(f"Scanning (stealth) {args.ip}...")
             portDict = SYNscan(parsePortArg(args.port), args.ip)
-        writeOutputToFile("./output/"+str(args.ip)+".txt", portDict)
+        if args.f:
+            writeOutputToFile("./output/"+str(args.ip)+".txt", portDict)
