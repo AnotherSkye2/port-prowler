@@ -101,13 +101,19 @@ def createOutputFolder():
 
 def writeOutputToFile(fileName, portDict):
     createOutputFolder() # Create folder for file outputs
-
-    with open(fileName, "w") as f:
+    # Create filePath
+    filePath = "./output/"
+    if '.' not in fileName:
+        fileName += ".txt"
+    filePath += fileName
+    
+    with open(filePath, "w") as f: # Write contents into file
         text = ""
         for port in portDict:
             text += f"{port}: {portDict[port]}\n"
         f.write(text)
         f.close()
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
                     prog='python3 port-prowler.py',
@@ -120,9 +126,8 @@ if __name__ == "__main__":
     parser.add_argument("-s", "-syn", help="Perform stealth scan", action="store_true")
     parser.add_argument("-f", help="Save output to file (provide filename after flag)")
     args = parser.parse_args()
-    print(args)
-    portDict = {}
 
+    portDict = {}
     if args.ip:
         if args.tcp:
             print(f"Scanning {args.ip}...")
@@ -134,4 +139,4 @@ if __name__ == "__main__":
             print(f"Scanning (stealth) {args.ip}...")
             portDict = SYNscan(parsePortArg(args.port), args.ip)
         if args.f:
-            writeOutputToFile("./output/"+str(args.ip)+".txt", portDict)
+            writeOutputToFile(args.f, portDict)
