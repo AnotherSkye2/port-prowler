@@ -19,9 +19,9 @@ This time I created a CLI tool that allows the user to scan the ports of a serve
 ### Prerequisites:
 - [pipenv](https://pipenv.pypa.io/en/latest/) - ```pip install pipenv```
 ### Installation
-1. Clone the repository: https://gitea.kood.tech/skyehakomaa/invisibits.git
+1. Clone the repository: https://gitea.kood.tech/skyehakomaa/port-prowler.git
 
-2. Navigate to the `invisibits` directory  
+2. Navigate to the `port-prowler` directory  
 
 3. Run `pipenv install` to install all necessary packages
 
