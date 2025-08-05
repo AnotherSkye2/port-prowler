@@ -17,7 +17,6 @@ def TCPScan(ports, host):
         except Exception as e:
             print(f"Port {port} - Closed")
             portDict[port] = "Closed"
-        port += 1
     return portDict
 
 def UDPScan(ports, host):  
@@ -38,7 +37,6 @@ def UDPScan(ports, host):
             print(e) 
         finally:
             sock.close() 
-        port += 1
     return portDict
     
 
@@ -82,7 +80,7 @@ def parsePortArg(portArg):
             portArray.append(port)
     elif len(portArg) > 0: # Single port
         portArray.append(int(portArg)) 
-    else: # Default
+    else: # Top 1000 most used ports (default)
         csvFileContents = []
         with open("top-1000-ports.csv", newline='') as csvfile:
             portReader = csv.reader(csvfile, delimiter=' ', quotechar='|')
@@ -115,6 +113,7 @@ def writeOutputToFile(fileName, portDict):
         f.close()
 
 if __name__ == "__main__":
+    # Argument parser
     parser = argparse.ArgumentParser(
                     prog='python3 port-prowler.py',
                     description='Nmap-like port scanner',
@@ -127,7 +126,7 @@ if __name__ == "__main__":
     parser.add_argument("-f", help="Save output to file (provide filename after flag)")
     args = parser.parse_args()
 
-    portDict = {}
+    portDict = {} # The dict containing ports for file output
     if args.ip:
         if args.tcp:
             print(f"Scanning {args.ip}...")
@@ -135,7 +134,7 @@ if __name__ == "__main__":
         if args.udp:
             print(f"Scanning {args.ip}...")
             portDict = UDPScan(parsePortArg(args.port), args.ip)
-        if args.s or (args.tcp == False and args.udp == False):
+        if args.s or (args.tcp == False and args.udp == False): # If no option is selected, do a SYN scan (default)
             print(f"Scanning (stealth) {args.ip}...")
             portDict = SYNscan(parsePortArg(args.port), args.ip)
         if args.f:

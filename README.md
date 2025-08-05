@@ -31,4 +31,4 @@ This time I created a CLI tool that allows the user to scan the ports of a serve
 
 **And you're all good to go!**
 ## Usage
-To use the application, run `sudo -E env "PATH=$PATH" pipenv run python3 port-prowler.py <ip>`, where `<ip>` is the ip address you wish to scan. The default ports are the top 1000 ports that Nmap uses (https://nmap.org/book/performance-port-selection.html) and the default scan is a SYN scan. To find the rest of the settings, run `pipenv run python3 port-prowler.py -h`
+To use the application, run `sudo -E env "PATH=$PATH" pipenv run python3 port-prowler.py <ip>`, where `<ip>` is the ip address you wish to scan. (You can also find this command in `command.txt`) The default ports are the top 1000 ports that Nmap uses (https://nmap.org/book/performance-port-selection.html) and the default scan is a SYN scan. To find the rest of the settings, run `pipenv run python3 port-prowler.py -h`
