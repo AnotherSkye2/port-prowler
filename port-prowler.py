@@ -124,7 +124,7 @@ if __name__ == "__main__":
     parser.add_argument("-tcp", help="Perform TCP scan", action="store_true")
     parser.add_argument("-udp", help="Perform UDP scan", action="store_true")
     parser.add_argument("-s", "-syn", help="Perform stealth scan", action="store_true")
-    parser.add_argument("-f", help="Save output to file (provide filename after flag)")
+    parser.add_argument("-f", "--file", help="Save output to file (provide filename after flag)")
     args = parser.parse_args()
 
     portDict = {}
